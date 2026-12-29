@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ritesh Pilavare, Java developer</title>
+<meta name="claude:search" content="A single-page developer portfolio for Ritesh Pilavare with skills, projects, internships and education. An original 3D villain, the Overseer, pulls sections into place as the visitor scrolls.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a1035;--panel:#281b4d;--ink:#f1ecff;--mute:#bcb0e0;--amber:#ffb02e;--cyan:#4fe3ff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.15;margin:0 0 16px}
+h1{font-size:clamp(2.2rem,7vw,4.6rem);font-weight:800;text-shadow:3px 3px 0 #6b3fd1,6px 6px 0 #3d2285}
+h2{font-size:clamp(1.5rem,4vw,2.3rem)}h3{font-size:1.05rem}
+a{color:var(--cyan)}:focus-visible{outline:3px solid var(--amber)}
+main{max-width:1060px;padding:0 24px;margin:auto}
+#menu,nav{position:fixed;right:16px;z-index:20}
+#menu{top:calc(12px + env(safe-area-inset-top,0px));margin:0;width:48px;height:48px;padding:0;font-size:24px;border-radius:12px;background:var(--panel)}
+nav{top:calc(68px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;min-width:200px;max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--amber);border-radius:12px;padding:8px}
+nav[hidden]{display:none}nav a{padding:9px 14px;text-decoration:none}
+@media(min-width:769px){
+#menu{display:none}
+nav,nav[hidden]{display:flex;flex-direction:row;justify-content:center;gap:12px;top:0;left:0;right:0;max-height:none;border-width:0 0 1px;border-radius:0;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px}
+html{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}}
+section{min-height:70vh;padding:64px 0;width:min(680px,100%);perspective:900px}
+.box{transition:transform .8s cubic-bezier(.2,1.4,.4,1),opacity .6s}
+.js section:not(.on) .box{opacity:0;transform:translateX(90px) rotateY(-45deg) rotateZ(4deg)}
+.card{background:var(--panel);padding:22px;margin:18px 0;border-left:5px solid var(--amber);border-radius:4px 18px 18px 4px;transition:transform .15s;transform-style:preserve-3d;box-shadow:10px 12px 0 #100924}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.chips li{border:1px solid var(--cyan);border-radius:30px;padding:3px 13px}
+#boss{position:fixed;right:max(16px,calc(50vw - 520px));top:18vh;width:220px;text-align:center;pointer-events:none;perspective:600px;transition:transform .3s}
+.string{height:14vh;width:2px;background:linear-gradient(transparent,var(--amber));margin:auto}
+.stage{position:relative;height:170px;transform-style:preserve-3d}
+.cube{position:absolute;left:65px;top:40px;width:90px;height:90px;transform-style:preserve-3d;transition:transform .25s}
+.cube i{position:absolute;inset:0;background:#0d0720ee;border:2px solid var(--amber);transform:rotateY(var(--y,0deg)) rotateX(var(--x,0deg)) translateZ(45px)}
+.cube i:first-child::after{content:"";position:absolute;left:14px;top:30px;width:58px;height:24px;border-radius:50%;background:radial-gradient(circle,#000 0 6px,var(--amber) 7px 13px,#fff3 14px);box-shadow:0 0 24px var(--amber);animation:blink 4s infinite}
+.ring{position:absolute;left:30px;top:5px;width:160px;height:160px;border:2px dashed var(--cyan);border-radius:50%;animation:spin 7s linear infinite}
+@keyframes spin{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}
+@keyframes blink{46%,50%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+#say{background:var(--ink);color:var(--bg);border-radius:14px;padding:10px;font-weight:600;font-size:15px}
+button{pointer-events:auto;margin-top:8px;font:600 15px Figtree,sans-serif;background:none;color:var(--ink);border:1px solid var(--amber);border-radius:30px;padding:7px 16px;cursor:pointer}
+@media(max-width:940px){
+#boss{top:auto;bottom:0;right:0;left:0;width:auto;display:flex;gap:8px;align-items:center;background:var(--bg);padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));transform:none!important}
+.string,.ring{display:none}.stage{width:56px;height:56px;flex:none}.cube{left:6px;top:6px;scale:.5;margin:-20px 0 0 -20px}
+#say{flex:1;margin:0;font-size:13px}button{margin:0}main{padding-bottom:110px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+<nav id="nav" hidden><a href="#home">Home</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+
+<section id="home" data-say="I am the Overseer. Scroll, mortal. I control this page now."><div class="box">
+<h1>Ritesh Pilavare</h1>
+<h3>Java and full-stack developer</h3>
+<p>B.Tech CSE graduate with hands-on experience in Java, the Spring framework and full-stack web development through internships and team projects. I’m looking for an entry-level Java developer role where I can keep learning and contribute to real projects.</p>
+<p>Kolhapur, Maharashtra</p></div></section>
+
+<section id="skills" data-say="His powers. I tried to take them. He kept practising."><div class="box">
+<h2>Skills</h2>
+<h3>Languages</h3><ul class="chips"><li>Java (Core)</li><li>JavaScript</li><li>SQL</li></ul>
+<h3>Backend</h3><ul class="chips"><li>JDBC</li><li>Servlets</li><li>Hibernate</li><li>Spring</li><li>Spring Boot</li></ul>
+<h3>Frontend</h3><ul class="chips"><li>HTML</li><li>CSS</li><li>Tailwind CSS</li><li>React JS</li></ul>
+<h3>Databases and tools</h3><ul class="chips"><li>Oracle</li><li>MySQL</li><li>PostgreSQL</li><li>Git</li><li>GitHub</li><li>Postman</li></ul></div></section>
+
+<section id="projects" data-say="Behold the machines he built."><div class="box">
+<h2>Projects</h2>
+<article class="card"><h3>Vehicle rental web application</h3><p>Separate workflows for customers, vehicle owners and administrators, with vehicle listing, booking and status management. Deployed on Vercel and Render with a custom domain.</p><p>React.js, Node.js, Tailwind CSS, Vercel, Render</p><a href="https://www.bike-rent.in" target="_blank" rel="noopener">Visit bike-rent.in</a></article>
+<article class="card"><h3>Salesforce E-commerce</h3><p>Full-stack store with buyer and seller roles, JWT authentication, Redis rate limiting, and order processing with idempotency, atomic stock updates and price snapshots. MySQL handles transactions, MongoDB documents and Elasticsearch product search. REST APIs tested with Postman.</p><p>React, JavaScript, Spring Boot, MySQL, MongoDB, Redis, Elasticsearch</p></article></div></section>
+
+<section id="experience" data-say="He led a team. A rival commander!"><div class="box">
+<h2>Experience</h2>
+<article class="card"><h3>Web Development Intern, Zaalima Development</h3><p>Jan 2026 to Mar 2026</p><p>Led a small team building frontend modules, with daily check-ins. Built UI components in React and Tailwind CSS and backend routes in Node.js and Express.</p></article>
+<article class="card"><h3>Java Developer Intern, Anvistar ITS Pvt. Ltd.</h3><p>Jun 2025 to Aug 2025</p><p>Built and debugged Java modules using OOP, Collections, exception handling and file I/O. Connected applications to a database through JDBC and handled basic UI tasks.</p></article></div></section>
+
+<section id="education" data-say="Even my strings cannot lower these scores."><div class="box">
+<h2>Education</h2>
+<article class="card"><h3>B.Tech, Computer Science and Engineering</h3><p>Dr. D.Y. Patil Pratishthan College of Engineering, Kolhapur, 2026. CGPA 8.5</p></article>
+<article class="card"><h3>Diploma, Computer Science</h3><p>Dr. Bapuji Salunkhe Institute of Engineering and Technology, Kolhapur, 2023. 87.43</p></article>
+<article class="card"><h3>SSC</h3><p>Rajshri Shahu High School, Kolhapur, 2020. 89.63</p></article>
+<h3>Certifications</h3><ul><li>Web Development Training, Zaalima Development (Mar 2026)</li><li>Cloud Computing, AWS and Google Cloud (Nov 2025)</li><li>SQL Basics and Intermediate, HackerRank (Feb 2025)</li><li>Java, NPTEL and HackerRank (Jun 2024)</li></ul></div></section>
+
+<section id="contact" data-say="Hire him, so he stops defeating me."><div class="box">
+<h2>Contact</h2>
+<p>Email <a href="mailto:riteshpilavare9011@gmail.com">riteshpilavare9011@gmail.com</a></p>
+<p><a href="https://github.com/ritesh455" target="_blank" rel="noopener">GitHub</a><br><a href="https://www.linkedin.com/in/ritesh45" target="_blank" rel="noopener">LinkedIn</a><br><a href="https://www.hackerrank.com/profile/riteshpilavare91" target="_blank" rel="noopener">HackerRank</a><br><a href="https://leetcode.com/u/QjuwRQzGgE/" target="_blank" rel="noopener">LeetCode</a></p></div></section>
+</main>
+
+<aside id="boss">
+<div class="string"></div>
+<div class="stage"><div class="ring"></div><div class="cube" id="cube"><i></i><i style="--y:90deg"></i><i style="--y:180deg"></i><i style="--y:-90deg"></i><i style="--x:90deg"></i><i style="--x:-90deg"></i></div></div>
+<p id="say" aria-live="polite">I am the Overseer. Scroll, mortal. I control this page now.</p>
+<button id="free">Break free</button>
+</aside>
+
+<script>
+const root=document.documentElement,secs=[...document.querySelectorAll('section')],boss=document.getElementById('boss'),cube=document.getElementById('cube'),say=document.getElementById('say'),btn=document.getElementById('free');
+let free=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function update(){
+  let current=secs[0];
+  secs.forEach(s=>{const r=s.getBoundingClientRect();if(r.top<innerHeight*.75)s.classList.add('on');if(r.top<innerHeight*.5)current=s});
+  if(free)return;
+  say.textContent=current.dataset.say;
+  cube.style.transform=`rotateX(${Math.sin(scrollY/200)*25}deg) rotateY(${scrollY/4}deg)`;
+  boss.style.transform=`translateY(${Math.sin(scrollY/160)*30}px)`;
+}
+function setFree(){
+  root.classList.toggle('js',!free);
+  btn.textContent=free?'Give back control':'Break free';
+  if(free){say.textContent='Impossible! You escaped.';cube.style.transform='rotateX(60deg) rotateZ(45deg)'}else update();
+}
+btn.onclick=()=>{free=!free;setFree()};
+addEventListener('scroll',update,{passive:true});
+document.querySelectorAll('.card').forEach(c=>{
+  c.onpointermove=e=>{if(free)return;const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*10}deg)`};
+  c.onpointerleave=()=>c.style.transform='';
+});
+setFree();update();
+const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+function openMenu(open){nav.hidden=!open;menu.textContent=open?'✕':'☰';menu.setAttribute('aria-expanded',open);menu.setAttribute('aria-label',open?'Close menu':'Open menu')}
+menu.onclick=()=>openMenu(nav.hidden);
+nav.onclick=e=>{if(e.target.closest('a'))openMenu(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape')openMenu(false)});
+addEventListener('click',e=>{if(!menu.contains(e.target)&&!nav.contains(e.target))openMenu(false)});
+</script>
+</body>
+</html>
